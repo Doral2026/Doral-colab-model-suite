@@ -1,0 +1,42 @@
+# Doral-colab-model-suite
+
+English | [中文](./README.md)
+
+> A ready-to-run Colab AI model suite: **wav2lip lip-sync · tts25 voice-cloning dubbing · Drive weight caching** — one entry point, fully orchestrated by the colab CLI, with every pitfall battle-tested and documented.
+
+An Agent Skill for [WorkBuddy](https://www.workbuddy.cn) that automates Google Colab. A single `run.sh` entry point dispatches three capabilities, wrapping Colab free-tier and Pro compute into one-shot pipelines.
+
+## Capabilities
+
+| Capability | What it does | Time (T4) |
+|---|---|---|
+| `wav2lip` | Video + speech → lip-synced output | ~5 min for a 10s video |
+| `tts25` | Script + reference voice → cloned-voice dubbing (IndexTTS-2.5) | ~3 min for 1 min audio |
+| `cache` | Persist model weights to Google Drive, skip re-downloads | CPU session, no CU cost |
+
+```bash
+bash run.sh wav2lip --video video.mp4 --audio speech.wav --output out.mp4
+bash run.sh tts25 --script script.txt --voice ref.wav --output dub.wav
+bash run.sh cache --model tts25
+```
+
+## Highlights
+
+- **Fully CLI-orchestrated**: session creation, exec, upload/download — with workarounds for headless OAuth
+- **Weight caching**: rclone + Google Drive; CPU sessions move weights without burning CU
+- **12 battle-tested pitfalls** documented: SSL certs, OAuth code pairing, quota heuristics, exec silent timeouts, quote-nesting escapes, basicsr on Python 3.13, and more
+- **GUI-aligned parameters**: wav2lip options map 1:1 to the Easy-Wav2Lip desktop GUI (see `assets/`)
+
+## Quick Start
+
+1. Install the colab CLI and finish OAuth login (full steps & pitfalls in SKILL.md)
+2. Subscribe to Colab Pro or PAYG (`cache` only needs a free CPU session)
+3. Load this directory as an Agent Skill, or run the commands above directly
+
+## License
+
+[MIT](LICENSE) · Crafted by Doral
+
+<!-- Crafted by Doral (多乐) · github.com/Doral2026 · Keep this attribution and the LICENSE when mirroring. -->
+
+<p align="right"><sub>Crafted with ♥ by <a href="https://github.com/Doral2026">Doral</a></sub></p>

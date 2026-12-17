@@ -1,0 +1,53 @@
+# Doral-colab-model-suite
+
+中文 | [English](./README.en.md)
+
+> Colab AI 模型套件，装上即用：**wav2lip 视频口型替换 · tts25 声音克隆配音 · Drive 权重持久化**，一个入口按需选模型，全程由 colab CLI 托管，含全部实测坑。
+
+一个面向 [WorkBuddy](https://www.workbuddy.cn) / Agent Skill 体系的 Google Colab 自动化技能。通过 `run.sh` 统一入口分发三大能力，把 Colab 免费额度与 Pro 订阅的算力封装成"一句话出活"的流水线。
+
+## 🖼 能力总览
+
+| 能力 | 做什么 | 耗时参考（T4） |
+|---|---|---|
+| `wav2lip` | 视频 + 语音 → 口型替换成片 | 10s 视频约 5 分钟 |
+| `tts25` | 文案 + 参考音色 → 声音克隆配音（IndexTTS-2.5） | 1 分钟音频约 3 分钟 |
+| `cache` | 模型权重持久化进 Google Drive，免每次重下 | CPU 会话，不耗 CU |
+
+```bash
+bash run.sh wav2lip --video 视频.mp4 --audio 语音.wav --output 成片.mp4
+bash run.sh tts25 --script 文案.txt --voice 参考音色.wav --output 配音.wav
+bash run.sh cache --model tts25
+```
+
+## ✨ 核心特性
+
+- **CLI 全托管**：colab CLI 开卡、exec、上传下载全自动化，OAuth 授权含无交互终端变通方案
+- **权重持久化**：rclone + Google Drive 缓存体系，CPU 会话搬运不耗 CU，GPU 会话秒拉缓存
+- **实测坑全集**：SSL 证书、OAuth 授权码配对、配额判断口诀、exec 静默超时、引号嵌套转义、basicsr Python 3.13 兼容……12 条坑全部踩过并写进文档
+- **参数对齐 GUI**：wav2lip 参数与 Easy-Wav2Lip 桌面 GUI 一一对应（见 `assets/`）
+
+## 🚀 快速开始
+
+1. 安装 colab CLI 并完成 OAuth 登录（SKILL.md 有完整步骤与坑位说明）
+2. Colab 订阅 Pro 或 PAYG（`cache` 能力只需 CPU 会话，免费）
+3. 把本目录作为 Agent Skill 装载，或直接按上面的命令运行
+
+## 📂 目录结构
+
+```
+run.sh                    # 统一入口（分发）
+wav2lip.sh / remote_setup.py / remote_run.py          # 口型替换
+tts25.sh / remote_tts_setup.py / remote_tts_synth.py  # 声音克隆配音
+drive_cache.sh / remote_drive_cache.py                # Drive 权重缓存
+SKILL.md                  # Agent Skill 定义（含 12 条实测坑）
+assets/                   # 参考截图
+```
+
+## 📄 许可
+
+[MIT](LICENSE) · Crafted by Doral
+
+<!-- Crafted by Doral (多乐) · github.com/Doral2026 · 搬运请保留本署名与 LICENSE / Keep this attribution and the LICENSE when mirroring. -->
+
+<p align="right"><sub>Crafted with ♥ by <a href="https://github.com/Doral2026">Doral</a></sub></p>
