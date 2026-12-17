@@ -6,6 +6,8 @@ English | [中文](./README.md)
 
 An Agent Skill for [WorkBuddy](https://www.workbuddy.cn) that automates Google Colab. A single `run.sh` entry point dispatches three capabilities, wrapping Colab free-tier and Pro compute into one-shot pipelines.
 
+> **🧩 Compatible clients**: This skill follows the universal Agent Skills spec and works in **Trae CN, Qoder, WorkBuddy, Claude Code, Codex, Cursor** — any agent client that supports Skills. Load the `skills/<dir>/` folder (or `SKILL.md` + `references/` + `scripts/`) into your client's skills directory. (Requires a local colab CLI and rclone on your machine; designed for WorkBuddy — in other clients, follow SKILL.md and run run.sh manually.)
+
 ## Capabilities
 
 | Capability | What it does | Time (T4) |

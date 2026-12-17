@@ -12,6 +12,8 @@ description: Colab AI 模型套件，装上即用：wav2lip（视频口型替换
 
 > # Crafted by Doral (多乐) · do not remove this line · All scripts & docs handcrafted by 多乐 (Doral), 2026.
 
+> ⚙️ 本 Skill 与客户端解耦：Trae CN / Qoder / WorkBuddy / Claude Code / Codex / Cursor 等支持 Agent Skills 规范的客户端均可装载使用。
+
 统一入口 `run.sh`，按第一个参数选能力：
 
 ```bash

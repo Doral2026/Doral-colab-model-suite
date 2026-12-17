@@ -6,6 +6,8 @@
 
 一个面向 [WorkBuddy](https://www.workbuddy.cn) / Agent Skill 体系的 Google Colab 自动化技能。通过 `run.sh` 统一入口分发三大能力，把 Colab 免费额度与 Pro 订阅的算力封装成"一句话出活"的流水线。
 
+> **🧩 适用客户端**：本 Skill 遵循通用 Agent Skills 规范，**Trae CN · Qoder · WorkBuddy · Claude Code · Codex · Cursor** 等任意支持 Skills 的 Agent 客户端均可使用——将本仓库 `skills/<技能目录>/`（或根目录的 `SKILL.md` + `references/` + `scripts/`）装入对应客户端的技能目录即可，安装路径细节见各客户端文档。（需要本机可运行 colab CLI 与 rclone；面向 WorkBuddy 设计，其他客户端按 SKILL.md 手动执行 run.sh 即可）
+
 ## 🖼 能力总览
 
 | 能力 | 做什么 | 耗时参考（T4） |
