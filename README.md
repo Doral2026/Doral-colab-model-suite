@@ -27,7 +27,7 @@ bash run.sh cache --model tts25
 - **CLI 全托管**：colab CLI 开卡、exec、上传下载全自动化，OAuth 授权含无交互终端变通方案
 - **权重持久化**：rclone + Google Drive 缓存体系，CPU 会话搬运不耗 CU，GPU 会话秒拉缓存
 - **实测坑全集**：SSL 证书、OAuth 授权码配对、配额判断口诀、exec 静默超时、引号嵌套转义、basicsr Python 3.13 兼容……12 条坑全部踩过并写进文档
-- **参数对齐 GUI**：wav2lip 参数与 Easy-Wav2Lip 桌面 GUI 一一对应（见 `assets/`）
+- **参数对齐 GUI**：wav2lip 参数与 Easy-Wav2Lip 桌面 GUI 一一对应
 
 ## 🚀 快速开始
 
@@ -43,7 +43,6 @@ wav2lip.sh / remote_setup.py / remote_run.py          # 口型替换
 tts25.sh / remote_tts_setup.py / remote_tts_synth.py  # 声音克隆配音
 drive_cache.sh / remote_drive_cache.py                # Drive 权重缓存
 SKILL.md                  # Agent Skill 定义（含 12 条实测坑）
-assets/                   # 参考截图
 ```
 
 ## 📄 许可

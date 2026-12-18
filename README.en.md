@@ -27,7 +27,7 @@ bash run.sh cache --model tts25
 - **Fully CLI-orchestrated**: session creation, exec, upload/download — with workarounds for headless OAuth
 - **Weight caching**: rclone + Google Drive; CPU sessions move weights without burning CU
 - **12 battle-tested pitfalls** documented: SSL certs, OAuth code pairing, quota heuristics, exec silent timeouts, quote-nesting escapes, basicsr on Python 3.13, and more
-- **GUI-aligned parameters**: wav2lip options map 1:1 to the Easy-Wav2Lip desktop GUI (see `assets/`)
+- **GUI-aligned parameters**: wav2lip options map 1:1 to the Easy-Wav2Lip desktop GUI
 
 ## Quick Start
 

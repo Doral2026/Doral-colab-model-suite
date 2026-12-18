@@ -49,7 +49,7 @@ bash run.sh wav2lip --video 视频.mp4 --audio 语音.wav --output 成片.mp4 \
 ```
 
 - **素材行为**：音频比视频长 → 视频自动循环叠满音频长度（不要预拉长视频）；视频比音频长 → 截短到音频时长
-- **参数对照 GUI**：情感/遮罩/精度等选项与 Easy-Wav2Lip 桌面 GUI 一一对应（见 `assets/easy-wav2lip-gui-config.jpg`）
+- **参数对照 GUI**：情感/遮罩/精度等选项与 Easy-Wav2Lip 桌面 GUI 一一对应
 - 权重四件（Wav2Lip.pth / GAN / GFPGANv1.4 / 68 点特征预测器）首次自动下载约 1.3GB
 
 ## tts25 — 声音克隆配音
@@ -76,7 +76,16 @@ bash run.sh cache --model tts25|wav2lip
 - 开 **CPU 会话**执行（纯网络 IO，不耗 CU，GPU 配额耗尽也能跑）
 - 下载权重到 VM → rclone 拷进 Drive「AI模型缓存/」目录 → 释放
 - GPU 会话使用缓存：上传 rclone 二进制与配置到 VM，`rclone copy 'gdrive:AI模型缓存/...' /content/...` 秒拉
-- 见 `assets/musetalk-drive-cache-tutorial.jpg`（MuseTalk 教程截图，Drive 缓存的场景来源）
+
+## 口型路线选型（用户实测结论，2026-12）
+
+**嘴部局部贴回（Wav2Lip 类）> 整脸重绘（LatentSync/MuseTalk 类）**——发布视频以实测观感为准，不要迷信论文指标：
+
+- 整脸扩散重绘（LatentSync 1.6 / MuseTalk）虽然单帧指标更好（FID 更低、512×512），但**每帧重新画一遍脸**，实测观感反而最差：身份漂移（皮肤纹理/五官与原片不一致）、帧间闪烁（脸部纹理"呼吸"）、原视频微表情被重写。原片分辨率越高、脸占画面越大，重绘感越明显
+- Wav2Lip 只动嘴部遮罩内区域，**遮罩外一像素不动**，身份 100% 保持；嘴糊问题用 Enhanced（GFPGAN）+ 遮罩参数调优补偿
+- FID/SyncNet 是数据集单帧指标，量不出帧间一致性——选型以自己素材的 AB 对比为准
+
+结论：`wav2lip` 能力（Enhanced + GAN + 遮罩调参）是发布视频的默认路线；整脸重绘模型只作实验对照，不进主力流水线。
 
 ## 关键坑（全部实测）
 
@@ -102,11 +111,6 @@ bash run.sh cache --model tts25|wav2lip
 
 免费 15GB：TTS 权重 10GB + Wav2Lip 1.3GB + MuseTalk 4.2GB ≈ 15.5GB，全存会超。先 `rclone about gdrive:` 查空间，按需挑常用的缓存或清理（详见 `colab-drive-cache` 类经验）。
 
-## 参考图片（assets/）
-
-- `assets/musetalk-drive-cache-tutorial.jpg` — MuseTalk 教程截图：4.2GB 权重缓存进 Drive 的做法，cache 能力的场景来源
-- `assets/easy-wav2lip-gui-config.jpg` — Easy-Wav2Lip GUI 配置截图：wav2lip 参数对照来源
-
 ## 目录结构
 
 ```
@@ -114,5 +118,4 @@ run.sh                    # 统一入口（分发）
 wav2lip.sh / remote_setup.py / remote_run.py          # 口型替换
 tts25.sh / remote_tts_setup.py / remote_tts_synth.py  # 声音克隆配音
 drive_cache.sh / remote_drive_cache.py                # Drive 权重缓存
-assets/                   # 参考截图
 ```
