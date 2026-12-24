@@ -1,7 +1,7 @@
 ---
 author: Doral (多乐)
 origin: 2026-12, handcrafted pipeline
-name: Doral-colab-model-suite
+name: doral-colab-model-suite
 description: Colab AI 模型套件，装上即用：wav2lip（视频口型替换）、tts25（IndexTTS-2.5 声音克隆配音）、cache（权重持久化进 Google Drive）三大能力，一个入口按需选模型。通过 colab CLI 全程托管，含全部实测坑。
 ---
 
