@@ -1,5 +1,7 @@
 # Doral-colab-model-suite
 
+**WAV2LIP lip-sync & IndexTTS voice-clone suites on Google Colab, with Drive weight caching.**
+
 中文 | [English](./README.en.md)
 
 > Colab AI 模型套件，装上即用：**wav2lip 视频口型替换 · tts25 声音克隆配音 · Drive 权重持久化**，一个入口按需选模型，全程由 colab CLI 托管，含全部实测坑。
